@@ -23,8 +23,7 @@
     "waterways",
     "fl-traffic",
     "net-profit",
-    "hurricane-party",
-    "get-off-my-stack"
+    "hurricane-party"
   ],
   "cards": {
     "gitmarks": {
@@ -64,11 +63,6 @@
       "label": "windows · tauri",
       "blurb": "An offline media library for hurricane season: save YouTube playlists, videos, and MP3s to disk before the internet goes down. Winamp-style skinnable windows that snap together.",
       "url": "https://hurricane-party.paperhurts.dev"
-    },
-    "get-off-my-stack": {
-      "label": "browser game · javascript",
-      "blurb": "A retro arcade game where a grumpy old-school programmer smacks bad code with a cane: bloated bundles, if/else centipedes, node_modules, and Dan's fixes. Built in one evening as a joke.",
-      "url": "https://paperhurts.dev/get-off-my-stack/"
     }
   },
   "extra": [
