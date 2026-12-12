@@ -1,9 +1,12 @@
 name: Deploy
 
 # Builds paperhurts.dev and publishes it to GitHub Pages. The build asks
-# GitHub for every public repo tagged "paperhurts-dev", so a newly tagged
-# project shows up on the next run: on push, daily, or on demand with
+# GitHub for every public repo tagged "paperhurts-dev" (cards) and
+# "paperhurts-toy" (redirect stubs to toys.paperhurts.com), so a newly tagged
+# repo shows up on the next run: on push, daily, or on demand with
 #   gh workflow run deploy.yml -R paperhurts/paperhurts.github.io
+# If GitHub can't be reached the build fails (CI is set on Actions runners),
+# so the last good deploy stays up.
 
 on:
   push:

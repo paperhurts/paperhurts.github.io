@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-09-25T02:25:10.308Z",
+  "fetchedAt": "2026-12-12T15:08:34.318Z",
   "topic": "paperhurts-dev",
   "repos": [
     {
@@ -49,6 +49,14 @@
       "url": "https://github.com/paperhurts/net-profit",
       "hasPages": true,
       "created": "2026-09-17T02:10:42Z"
+    },
+    {
+      "name": "orrery",
+      "description": "Fly me to the moon… Fly through the solar system as it is right now. Real positions, true scale, real eclipses, and music tuned to each world's orbit. One HTML file.",
+      "language": "HTML",
+      "url": "https://github.com/paperhurts/orrery",
+      "hasPages": true,
+      "created": "2026-11-14T07:28:06Z"
     },
     {
       "name": "server-start",
