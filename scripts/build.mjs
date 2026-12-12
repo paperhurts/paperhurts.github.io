@@ -25,14 +25,17 @@ async function gh(path) {
   return res.json();
 }
 
-/** Public, unarchived repos carrying the topic. */
-async function fetchRepos(topic) {
-  const q = encodeURIComponent(`user:${OWNER} topic:${topic} fork:true`);
-  const found = await gh(`/search/repositories?q=${q}&per_page=100`);
-  return found.items
+/** The fields the build keeps from a GitHub repo, sorted by name. */
+const keep = (list) =>
+  list
     .filter((r) => !r.private && !r.archived)
     .map((r) => ({ name: r.name, description: r.description, language: r.language, url: r.html_url, hasPages: r.has_pages, created: r.created_at }))
     .sort((a, b) => a.name.localeCompare(b.name));
+
+/** Public, unarchived repos carrying the topic. */
+async function fetchRepos(topic) {
+  const q = encodeURIComponent(`user:${OWNER} topic:${topic} fork:true`);
+  return keep((await gh(`/search/repositories?q=${q}&per_page=100`)).items);
 }
 
 /** Every public repo of the owner, for the Pages check. */
@@ -80,7 +83,6 @@ const stubHtml = (to) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moved to ${esc(to.replace(/^https:\/\//, ""))}</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="${esc(to)}">
 <meta http-equiv="refresh" content="1; url=${esc(to)}">
 <script>${forwardUrl}
@@ -161,8 +163,10 @@ async function loadLists() {
     try {
       // One at a time: nothing is left in flight if one fails, and both lists are written together or not at all.
       const repos = await fetchRepos(config.topic);
-      const toys = await fetchRepos(config.toyTopic);
       const allRepos = await fetchAllRepos();
+      // Toys come from the repo listing, not from search: the search index can trail a new tag by minutes,
+      // and when a toy moves, its stub has to be published before its Pages is turned off.
+      const toys = keep(allRepos.filter((r) => r.topics?.includes(config.toyTopic)));
       const fetchedAt = new Date().toISOString();
       await writeFile(at("projects.json"), JSON.stringify({ fetchedAt, topic: config.topic, repos }, null, 2) + "\n");
       await writeFile(at("toys.json"), JSON.stringify({ fetchedAt, topic: config.toyTopic, repos: toys }, null, 2) + "\n");
