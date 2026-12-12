@@ -4,7 +4,7 @@
   "toyTopic": "paperhurts-toy",
   "pagesHost": "https://paperhurts.dev/",
   "toysHost": "https://toys.paperhurts.com/",
-  "expected": [],
+  "expected": ["minimap"],
   "redirects": {
     "experiments/": "https://toys.paperhurts.com/",
     "experiments/kept/": "https://toys.paperhurts.com/kept/",

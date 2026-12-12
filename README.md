@@ -19,9 +19,9 @@ A toy never gets a card here, even if it is also tagged `paperhurts-dev` or list
 
 Ask these questions in order whenever there's a new project, and again any time a project's status feels wrong:
 
-1. **Is it built on someone else's characters, world or brand, or is it a joke about real people or a real workplace?** → **unlisted toy.** Tag it `paperhurts-toy`, mark it `unlisted`, add `noindex`, and share it by direct link only.
+1. **Is it a joke about real people or a real workplace, or does it use someone else's characters, world or brand directly?** → **unlisted toy.** Tag it `paperhurts-toy`, mark it `unlisted`, add `noindex`, and share it by direct link only.
 2. **If a stranger emailed a bug report tomorrow, would Sid fix it?** → **product.** Tag it `paperhurts-dev`. Pages on, or its own `*.paperhurts.dev` subdomain.
-3. **Anything else** (one-offs, gifts, jokes, "built in one evening", "made for Dad") → **toy.** Tag it `paperhurts-toy`, Pages off.
+3. **Anything else** (one-offs, gifts, jokes, "built in one evening", "made for Dad", art inspired by someone else's world) → **toy.** Tag it `paperhurts-toy`, Pages off.
 
 **When unsure, start it as a toy.** Promoting a toy to a product only adds a promise. Demoting a product to a toy breaks one.
 
