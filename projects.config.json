@@ -1,7 +1,18 @@
 {
-  "about": "Homepage project cards. Any public paperhurts repo tagged with the GitHub topic below shows up automatically, using its description and main language. Entries here are optional: they pin the order and polish the card copy. `extra` holds cards that don't come from a tagged repo.",
+  "about": "Homepage project cards. Any public paperhurts repo tagged with the GitHub topic below shows up automatically, using its description and main language. Entries here are optional: they pin the order and polish the card copy. `extra` holds cards that don't come from a tagged repo. A repo tagged `toyTopic` is a toy: it never gets a card, and the build writes a redirect stub at paperhurts.dev/<name>/ that forwards to `toysHost` + <name>/. `redirects` maps other old paths on paperhurts.dev (no leading slash, ending in /) to full https URLs, with the same kind of stub; 404.html forwards deeper paths under any of these. `expected` lists repos that knowingly have Pages on with neither topic, so `--fetch` doesn't warn about them.",
   "topic": "paperhurts-dev",
+  "toyTopic": "paperhurts-toy",
   "pagesHost": "https://paperhurts.dev/",
+  "toysHost": "https://toys.paperhurts.com/",
+  "expected": [],
+  "redirects": {
+    "experiments/": "https://toys.paperhurts.com/",
+    "experiments/kept/": "https://toys.paperhurts.com/kept/",
+    "experiments/aloft/": "https://toys.paperhurts.com/aloft/",
+    "experiments/hexfront/": "https://toys.paperhurts.com/hexfront/",
+    "experiments/chum/": "https://toys.paperhurts.com/chum/",
+    "experiments/elsewhen/": "https://toys.paperhurts.com/elsewhen/"
+  },
   "order": [
     "gitmarks",
     "server-start",

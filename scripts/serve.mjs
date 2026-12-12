@@ -15,6 +15,8 @@ createServer(async (req, res) => {
     const body = await readFile(new URL(path, dist));
     res.writeHead(200, { "Content-Type": TYPES[extname(path)] ?? "application/octet-stream" }).end(body);
   } catch {
-    res.writeHead(404).end("Not found");
+    // Like GitHub Pages: unknown paths get 404.html, which forwards moved paths.
+    const page = await readFile(new URL("404.html", dist)).catch(() => "Not found");
+    res.writeHead(404, { "Content-Type": TYPES[".html"] }).end(page);
   }
 }).listen(PORT, () => console.log(`http://localhost:${PORT}`));
